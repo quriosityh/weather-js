@@ -25,6 +25,8 @@ function updateWeatherDisplay(data) {
         document.getElementById('feelslike').textContent = `${data.feelsLike}°F`;
         document.getElementById('wind').textContent = data.wind;
         document.getElementById('humidity').textContent = data.humidity;
+        document.getElementById('icon').src = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/main/PNG/2nd%20Set%20-%20Color/${data.icon}.png`;
+
         
         // Remove animating class to trigger fade in
         resultElement.classList.remove('animating');
@@ -54,9 +56,9 @@ document.getElementById('searchCity').addEventListener('keypress', async functio
                 const updatedData = await fetchWeatherData(cityName);
                 
                 // Wait a bit for the fade out, then update with animation
-                setTimeout(() => {
+                
                     updateWeatherDisplay(updatedData);
-                }, 250);
+                
                 
             } catch (error) {
                 console.error('Error fetching weather data:', error);
@@ -90,7 +92,8 @@ async function fetchWeatherData(city) {
             temperature: data.currentConditions.temp,
             feelsLike: data.currentConditions.feelslike,
             wind: data.currentConditions.windspeed,
-            humidity: data.currentConditions.humidity
+            humidity: data.currentConditions.humidity,
+            icon: data.currentConditions.icon
         };
     }
     catch (error) {
