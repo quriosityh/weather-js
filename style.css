@@ -1,0 +1,149 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: url('./bg.jpeg') no-repeat center fixed;
+    background-size: cover;
+    font-family: 'Arial', sans-serif;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+header {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: flex-end;
+    z-index: 10;
+}
+
+.search-container input {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 16px;
+    outline: none;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.search-container input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.search-container input:focus {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.02);
+}
+
+.search-container input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.result {
+    display: flex;
+    flex-direction: column;
+    align-self: flex-start;
+    justify-content: center;
+    height: 100vh;
+    padding: 40px 60px;
+    position: relative;
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+.result.animating {
+    opacity: 0;
+    transform: scale(0.98) ;
+}
+
+.general-info {
+    margin-bottom: 40px;
+}
+
+#statusText {
+    font-size: 24px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    opacity: 0.9;
+}
+
+#cityName {
+    font-size: 3rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+#temp {
+    font-size: 150px;
+    font-weight: bold;
+    line-height: 0.8;
+    position: relative;
+    display: inline-block;
+}
+
+#temp::after {
+    content: '°F';
+    font-size: 40px;
+    position: absolute;
+    top: 0px;
+    right: -60px;
+    font-weight: 300;
+}
+.details{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5rem;  
+}
+
+.detailed-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    margin-top: 30px;
+    border-left: 2px solid rgba(155, 153, 153, 0.897);
+    padding-left: 5rem;     
+}
+
+.detailed-info div {
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+#feelslike::before {
+    content: 'FEELS LIKE: ';
+    opacity: 0.8;
+}
+
+#wind::before {
+    content: 'WIND: ';
+    opacity: 0.8;
+}
+
+#humidity::before {
+    content: 'HUMIDITY: ';
+    opacity: 0.8;
+}
